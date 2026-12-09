@@ -98,6 +98,15 @@ class MiniMaxApiCallerTest(unittest.TestCase):
                     self.assertEqual(payloads[0]["reasoning_effort"], effort)
                     self.assertNotIn("thinking", payloads[0])
 
+    def test_m4_forwards_effort_on_direct_endpoints(self):
+        for endpoint in (GLOBAL, CHINA):
+            for effort in ("low", "medium", "high", "xhigh", "max"):
+                with self.subTest(endpoint=endpoint, effort=effort):
+                    _, payloads = self.request("MiniMax-M4", endpoint, {"REASONING_EFFORT": effort})
+                    self.assertEqual(payloads[0]["model"], "MiniMax-M4")
+                    self.assertEqual(payloads[0]["reasoning_effort"], effort)
+                    self.assertNotIn("thinking", payloads[0])
+
     def test_flash_omits_unset_and_invalid_efforts(self):
         for effort in (None, "", "none", "false", "minimal", "unsupported"):
             with self.subTest(effort=effort):

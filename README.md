@@ -129,7 +129,7 @@ export JINA_API_KEY=""              # Required for visit tool
 
 For ordinary MiniMax text, choose **MiniMax-M3.1-Flash** first, with **MiniMax-M3** as the second option. Set `REASONING_END_POINT` to `https://api.minimax.io/v1/chat/completions` (global) or `https://api.minimaxi.com/v1/chat/completions` (China). With either direct endpoint, an unset `REASONING_MODEL_NAME` defaults to Flash; an explicit model ID is always preserved. Other providers still require an explicit model. Existing fallback endpoints use the same selected model.
 
-Flash optionally accepts `REASONING_EFFORT=low|medium|high|xhigh|max`, serialized as `reasoning_effort`; `none` and unsupported values are omitted. M3 optionally accepts `REASONING_THINKING=adaptive|disabled`, serialized as `thinking.type`. Unset controls use provider defaults. These MiniMax fields apply only to the exact model on the direct endpoints above. Legacy/custom models, media payloads, embedding models, and saved trajectories are unchanged.
+Flash and the explicitly selected `MiniMax-M4` accept `REASONING_EFFORT=low|medium|high|xhigh|max`, serialized as `reasoning_effort`; `none` and unsupported values are omitted. M3 optionally accepts `REASONING_THINKING=adaptive|disabled`, serialized as `thinking.type`. Unset controls use provider defaults. These MiniMax fields apply only to the exact model on the direct endpoints above. Legacy/custom models, media payloads, embedding models, and saved trajectories are unchanged.
 
 ### 2. `eval/configs/tool_configs.yaml` — Per-Tool Runtime Settings
 

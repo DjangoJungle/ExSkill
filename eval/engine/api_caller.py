@@ -76,7 +76,7 @@ def _add_reasoning_param(payload: dict, model_name: str, end_point: str = None):
     model_lower = model_name.lower()
     is_gemini_model = "gemini" in model_lower
     is_gpt_model = "gpt-5" in model_lower or "o1" in model_lower or "o3" in model_lower
-    is_minimax_flash_model = model_lower == "minimax-m3.1-flash" and _is_minimax_endpoint(end_point)
+    supports_minimax_effort = model_lower in {"minimax-m3.1-flash", "minimax-m4"} and _is_minimax_endpoint(end_point)
     is_minimax_m3_model = model_lower == "minimax-m3" and _is_minimax_endpoint(end_point)
     
     # Check if it is OpenRouter API
@@ -105,9 +105,8 @@ def _add_reasoning_param(payload: dict, model_name: str, end_point: str = None):
         reasoning_effort = os.environ.get("REASONING_EFFORT")
         if reasoning_effort and reasoning_effort.lower() not in ["none", "false", ""]:
             payload["reasoning_effort"] = reasoning_effort  # "high", "medium", "low", "minimal"
-    elif is_minimax_flash_model:
-        # MiniMax-M3.1-Flash uses the OpenAI-compatible reasoning_effort field.
-        # "none" is not a valid Flash setting, so omit it rather than sending it.
+    elif supports_minimax_effort:
+        # M4 and Flash use the OpenAI-compatible reasoning_effort field.
         reasoning_effort = os.environ.get("REASONING_EFFORT", "").lower()
         if reasoning_effort in {"low", "medium", "high", "xhigh", "max"}:
             payload["reasoning_effort"] = reasoning_effort
